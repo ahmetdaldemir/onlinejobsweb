@@ -21,6 +21,7 @@
           <!-- Show user info when authenticated -->
           <div v-if="isAuthenticated" class="flex items-center gap-3">
             <!-- Message List Button -->
+             
             <button @click="openMessageList" class="message-btn">
               <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path>
@@ -64,6 +65,12 @@
                 <div class="dropdown-divider"></div>
                 
                 <div class="dropdown-items">
+                  <button v-if="useAuthStore().userType === 'employer'" @click="goToCreateJob" class="dropdown-item">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+                    </svg>
+                    <span>İş Talebi Oluştur</span>
+                  </button>
                   <button @click="goToProfile" class="dropdown-item">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
@@ -415,6 +422,11 @@
       @close="closeRegisterModal"
       @switch-to-login="switchToLogin"
     />
+    <CreateJobModal 
+      :is-open="isCreateJobModalOpen" 
+      @close="isCreateJobModalOpen = false"
+      @job-created="handleJobCreated"
+    />
     
     <!-- Multiple Chat Windows -->
     <div class="chat-windows-container">
@@ -445,6 +457,7 @@ import LoginModal from '@/components/LoginModal.vue'
 import RegisterModal from '@/components/RegisterModal.vue'
 import ChatWindow from '@/components/ChatWindow.vue'
 import MessageList from '@/components/MessageList.vue'
+import CreateJobModal from '@/components/CreateJobModal.vue'
 import Swal from 'sweetalert2'
 
 const jobs = ref([
@@ -555,6 +568,23 @@ const goToSettings = () => {
   // For now, just close dropdown
   showDropdown.value = false
   // TODO: Implement settings page
+}
+
+// Create job modal state
+const isCreateJobModalOpen = ref(false)
+
+// Go to create job function
+const goToCreateJob = () => {
+  console.log('🔧 Opening create job modal...')
+  showDropdown.value = false
+  isCreateJobModalOpen.value = true
+}
+
+// Handle job created
+const handleJobCreated = (jobData: any) => {
+  console.log('🎉 Job created successfully:', jobData)
+  // You can add additional logic here if needed
+  // For example, refresh the page or show a notification
 }
 
 // Click outside handler

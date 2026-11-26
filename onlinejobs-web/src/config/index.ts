@@ -21,7 +21,8 @@ export const API_CONFIG = {
     LOGOUT: '/auth/logout',
     ONLINE_WORKERS: '/users/online-workers',
     MESSAGES: '/messages',
-    CONVERSATION_HISTORY: '/messages/conversation'
+    CONVERSATION_HISTORY: '/messages/conversation',
+    CREATE_JOB: '/jobs/create'
   }
 }
 

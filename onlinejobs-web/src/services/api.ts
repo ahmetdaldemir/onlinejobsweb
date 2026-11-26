@@ -116,4 +116,32 @@ export const messageService = {
   }
 }
 
+export const jobService = {
+  createJob: async (jobData: {
+    title: string
+    description: string
+    budget: string
+    scheduledDate: string
+    scheduledTime: string
+    isUrgent: boolean
+    categoryId: string
+    userInfoId: string
+  }) => {
+    const response = await api.post(API_CONFIG.ENDPOINTS.CREATE_JOB, jobData)
+    return response.data
+  }
+}
+
+export const userService = {
+  getUserAddresses: async () => {
+    const response = await api.get('/user/addresses')
+    return response.data
+  },
+  
+  getUserProfile: async () => {
+    const response = await api.get('/user/profile')
+    return response.data
+  }
+}
+
 export default api 
